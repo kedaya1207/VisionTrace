@@ -1,0 +1,96 @@
+# ================= 构建输出与 CMake =================
+build/
+out/
+dist/
+install/
+bin/
+lib/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+Makefile
+compile_commands.json
+# 本机路径配置（Qt/vcpkg绝对路径放这里，绝不入库）
+CMakeUserPresets.json
+
+# ================= 包管理 (vcpkg) =================
+vcpkg_installed/
+.vcpkg/
+
+# ================= 编译与二进制中间产物 =================
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.exp
+*.ilk
+*.pdb
+*.idb
+*.tlog
+*.lastbuildstate
+*.pch
+*.ipch
+*.log
+*.dmp
+*.mdmp
+core.*
+
+# ================= Visual Studio / VS Code / Qt Creator =================
+.vs/
+.vscode/
+.cache/
+.clangd/
+.idea/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+CMakeLists.txt.user*
+*.pro.user*
+*.autosave
+
+# ================= Qt 自动生成临时文件 =================
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+*_autogen/
+
+# ================= 性能剖析、日志与多媒体测试素材 =================
+logs/
+*.tracy
+*.prof
+*.perf
+# 避免把大体积测试视频、原始帧和录制产物推到 GitHub
+test_data/
+recordings/
+output_videos/
+*.mp4
+*.mkv
+*.avi
+*.flv
+*.h264
+*.h265
+*.hevc
+*.yuv
+*.nv12
+*.raw
+*.bmp
+*.tiff
+*.tif
+
+# ================= 操作系统杂项 =================
+.DS_Store
+Thumbs.db
+Desktop.ini
