@@ -1,8 +1,18 @@
 find_package(Qt5 5.14 REQUIRED COMPONENTS Widgets Gui)
 
+file(GLOB_RECURSE VTRACE_RENDER_HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.h"
+)
+file(GLOB_RECURSE VTRACE_RENDER_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+)
+
 add_library(vtrace_render STATIC
-    include/vtrace/render/GlSmokeWidget.hpp
-    src/GlSmokeWidget.cpp
+    ${VTRACE_RENDER_HEADERS}
+    ${VTRACE_RENDER_SOURCES}
 )
 
 target_include_directories(vtrace_render

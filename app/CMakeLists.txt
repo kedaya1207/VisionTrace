@@ -1,5 +1,16 @@
+file(GLOB_RECURSE VTRACE_APP_HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.h"
+)
+file(GLOB_RECURSE VTRACE_APP_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+)
+
 add_executable(vision_trace
-    src/main.cpp
+    ${VTRACE_APP_HEADERS}
+    ${VTRACE_APP_SOURCES}
 )
 
 target_link_libraries(vision_trace
