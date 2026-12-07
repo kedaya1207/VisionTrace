@@ -5,6 +5,8 @@
 #include "vtrace/core/MemoryUtil.hpp"
 #include <atomic>
 
+namespace vtrace::core
+{
 struct AlignedDeleter
 {
     void operator()(void* p) const noexcept
@@ -46,3 +48,4 @@ private:
     std::mutex m_blockMutex;
     std::atomic_int m_poolExhaustionCount = 0;
 };
+}// namespace core

@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <limits>
 
-namespace
+namespace vtrace::core
 {
 constexpr auto g_maxSize = (std::numeric_limits<std::size_t>::max)();
 
@@ -27,7 +27,7 @@ bool AppendPlane(FrameLayout& frameLayout, std::size_t rowBytes, std::size_t row
     frameLayout.totalBytes += strideBytes * rowCount;
     return true;
 }
-}  // namespace
+
 
 std::optional<FrameLayout> FrameLayout::CalculateFrameLayout(std::size_t width, std::size_t height, PixelFormat format, std::size_t alignment)
 {
@@ -85,3 +85,4 @@ std::optional<FrameLayout> FrameLayout::CalculateFrameLayout(std::size_t width, 
     frameLayout.planeCount = static_cast<int>(frameLayout.planes.size());
     return frameLayout;
 }
+}// namespace core

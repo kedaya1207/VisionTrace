@@ -1,6 +1,8 @@
 ﻿#include "vtrace/core/VideoFrame.hpp"
 #include <chrono>
 
+namespace vtrace::core
+{
 std::optional<VideoFrame> VideoFrame::BindBuffer(std::shared_ptr<uint8_t> buffer, size_t capacity, const FrameLayout& layout, size_t frameId, int64_t timestamp)
 {
     if (layout.totalBytes > capacity || buffer == nullptr)
@@ -79,3 +81,4 @@ PixelFormat VideoFrame::Format() const noexcept
 {
     return m_frameLayout.format;
 }
+}// namespace core

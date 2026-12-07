@@ -1,5 +1,7 @@
 ﻿#include "vtrace/core/FrameMemoryPool.hpp"
 
+namespace vtrace::core
+{
 std::shared_ptr<FrameMemoryPool> FrameMemoryPool::Create(size_t blockSize, int blockCount, int alignment)
 {
     if (blockSize <= 0 || blockCount <= 0 || alignment <= 0)
@@ -73,3 +75,4 @@ void FrameMemoryPool::ReleaseBlock(uint8_t* ptr)
     std::lock_guard<std::mutex> lock(m_blockMutex);
     m_freeBlockVec.emplace_back(ptr);
 }
+}// namespace core

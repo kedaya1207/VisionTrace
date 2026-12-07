@@ -2,6 +2,8 @@
 #include <vector>
 #include <optional>
 
+namespace vtrace::core
+{
 class Plane
 {
 public:
@@ -33,3 +35,4 @@ public:
     std::vector<Plane> planes;
     size_t totalBytes;
 };
+}// namespacce core

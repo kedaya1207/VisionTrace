@@ -2,6 +2,8 @@
 #include <memory>
 #include "vtrace/core/PixelFormat.hpp"
 
+namespace vtrace::core
+{
 class VideoFrame
 {
 public:
@@ -33,3 +35,4 @@ private:
     int64_t m_timeStampNs;
     FrameLayout m_frameLayout;
 };
+}// namespace core
