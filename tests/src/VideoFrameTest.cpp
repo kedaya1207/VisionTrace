@@ -36,6 +36,7 @@ TEST(VideoFrameTest, BindsExactCapacityAndPreservesMetadata)
     EXPECT_TRUE(frame->IsValid());
     EXPECT_EQ(frame->Width(), 3u);
     EXPECT_EQ(frame->Height(), 2u);
+    EXPECT_EQ(frame->Format(), PixelFormat::Gray8);
     EXPECT_EQ(frame->FrameId(), 7u);
     EXPECT_EQ(frame->TimeStamp(), 1000);
     EXPECT_EQ(frame->PlaneCount(), 1);
@@ -50,6 +51,7 @@ TEST(VideoFrameTest, ReadsSmallNv12AndYuv420pPlanes)
     const auto nv12Buffer = MakeBuffer(nv12->totalBytes);
     const auto nv12Frame = VideoFrame::BindBuffer(nv12Buffer, nv12->totalBytes, *nv12, 0, 0);
     ASSERT_TRUE(nv12Frame.has_value());
+    EXPECT_EQ(nv12Frame->Format(), PixelFormat::NV12);
     EXPECT_EQ(nv12Frame->PlaneCount(), 2);
     ExpectPlaneView(*nv12Frame, 0, nv12Buffer.get(), 64, 2);
     ExpectPlaneView(*nv12Frame, 1, nv12Buffer.get() + 128, 64, 1);
@@ -60,6 +62,7 @@ TEST(VideoFrameTest, ReadsSmallNv12AndYuv420pPlanes)
     const auto yuv420pBuffer = MakeBuffer(yuv420p->totalBytes);
     const auto yuv420pFrame = VideoFrame::BindBuffer(yuv420pBuffer, yuv420p->totalBytes, *yuv420p, 0, 0);
     ASSERT_TRUE(yuv420pFrame.has_value());
+    EXPECT_EQ(yuv420pFrame->Format(), PixelFormat::YUV420P);
     EXPECT_EQ(yuv420pFrame->PlaneCount(), 3);
     ExpectPlaneView(*yuv420pFrame, 0, yuv420pBuffer.get(), 128, 3);
     ExpectPlaneView(*yuv420pFrame, 1, yuv420pBuffer.get() + 384, 64, 2);

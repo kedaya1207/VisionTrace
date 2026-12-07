@@ -1,4 +1,4 @@
-#include "vtrace/core/VideoFrame.hpp"
+﻿#include "vtrace/core/VideoFrame.hpp"
 #include <chrono>
 
 std::optional<VideoFrame> VideoFrame::BindBuffer(std::shared_ptr<uint8_t> buffer, size_t capacity, const FrameLayout& layout, size_t frameId, int64_t timestamp)
@@ -73,4 +73,9 @@ size_t VideoFrame::Width() const
 size_t VideoFrame::Height() const
 {
     return m_frameLayout.height;
+}
+
+PixelFormat VideoFrame::Format() const noexcept
+{
+    return m_frameLayout.format;
 }

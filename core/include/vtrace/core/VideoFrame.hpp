@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <memory>
 #include "vtrace/core/PixelFormat.hpp"
 
@@ -21,6 +21,7 @@ public:
     int64_t TimeStamp() const;
     size_t Width() const;
     size_t Height() const;
+    PixelFormat Format() const noexcept;
 
 private:
     VideoFrame() = default;

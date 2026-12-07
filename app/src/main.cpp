@@ -1,20 +1,19 @@
-#include <QApplication>
+﻿#include <QApplication>
 #include <QSurfaceFormat>
 
 #include <spdlog/spdlog.h>
 
-#include "vtrace/core/CoreSmoke.hpp"
+#include "vtrace/core/Logger.hpp"
 #include "vtrace/render/GlSmokeWidget.hpp"
 
 int main(int argc, char* argv[])
 {
+    const vtrace::core::Logger logger(SPDLOG_FILENAME_T("logs/vision_trace.log"));
     QSurfaceFormat::setDefaultFormat(vtrace::CreateOpenGl33CoreFormat());
 
     QApplication app(argc, argv);
 
-    vtrace::InitLogging();
-    const int smokeResult = vtrace::RunCoreSmoke(41);
-    spdlog::info("VisionTrace startup smoke result={}", smokeResult);
+    spdlog::info("VisionTrace started.");
 
     vtrace::GlSmokeWidget smokeWidget;
     smokeWidget.setWindowTitle("VisionTrace - OpenGL 3.3 Core Smoke");
