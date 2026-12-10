@@ -12,6 +12,11 @@
 
 namespace
 {
+using vtrace::core::FrameLayout;
+using vtrace::core::FrameMemoryPool;
+using vtrace::core::PixelFormat;
+using vtrace::core::VideoFrame;
+
 TEST(FrameMemoryPoolTest, RejectsInvalidConfiguration)
 {
     EXPECT_FALSE(FrameMemoryPool::Create(0, 2));

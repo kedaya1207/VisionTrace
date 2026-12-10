@@ -10,6 +10,10 @@
 
 namespace
 {
+using vtrace::core::FrameLayout;
+using vtrace::core::PixelFormat;
+using vtrace::core::VideoFrame;
+
 std::shared_ptr<std::uint8_t> MakeBuffer(std::size_t capacity)
 {
     return std::shared_ptr<std::uint8_t>(new std::uint8_t[capacity]{}, std::default_delete<std::uint8_t[]>{});

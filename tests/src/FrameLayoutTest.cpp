@@ -8,6 +8,10 @@
 
 namespace
 {
+using vtrace::core::FrameLayout;
+using vtrace::core::PixelFormat;
+using vtrace::core::Plane;
+
 constexpr auto g_maxSize = (std::numeric_limits<std::size_t>::max)();
 
 void ExpectLayout(PixelFormat format, std::size_t width, std::size_t height, std::initializer_list<Plane> expectedPlaneList, std::size_t expectedTotalBytes)
