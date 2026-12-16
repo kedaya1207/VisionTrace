@@ -33,6 +33,7 @@ public:
 public:
     static std::shared_ptr<FrameMemoryPool> Create(size_t blockSize, int blockCount, int alignment = 64);
     std::shared_ptr<uint8_t> AcquireBlock();
+    size_t BlockSize() const noexcept;
 
 
 private:

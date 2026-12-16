@@ -4,6 +4,7 @@
 
 namespace vtrace::core
 {
+class ChannelStats;
 class IFrameSource
 {
 public:
@@ -11,7 +12,7 @@ public:
 
     using FrameCallback = std::function<void(VideoFrame&&)>;
 
-    virtual bool Start(FrameCallback onFrame) = 0;
+    virtual bool Start(FrameCallback onFrame, ChannelStats& stats) = 0;
     virtual void Stop() noexcept = 0;
 };
 } // namespace vtrace::core

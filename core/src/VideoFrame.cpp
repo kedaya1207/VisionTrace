@@ -25,7 +25,7 @@ std::optional<VideoFrame> VideoFrame::BindBuffer(std::shared_ptr<uint8_t> buffer
     }
     
     VideoFrame videoFrame;
-    videoFrame.m_buffer = buffer;
+    videoFrame.m_buffer = std::move(buffer);
     videoFrame.m_bufferCapacity = capacity;
     videoFrame.m_frameLayout = layout;
     videoFrame.m_frameId = frameId;

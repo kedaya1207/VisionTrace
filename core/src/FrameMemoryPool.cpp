@@ -57,6 +57,11 @@ std::shared_ptr<uint8_t> FrameMemoryPool::AcquireBlock()
     return blockPtr;
 }
 
+size_t FrameMemoryPool::BlockSize() const noexcept
+{
+    return m_blockSize;
+}
+
 FrameMemoryPool::~FrameMemoryPool()
 {
 

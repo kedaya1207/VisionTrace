@@ -34,7 +34,7 @@ bool vtrace::core::ChannelPipeline::Start()
     m_processThread = std::thread(&ChannelPipeline::ProcessLoop, this);
     try
     {
-        if (m_frameSource->Start(std::bind(&ChannelPipeline::OnFrame, this, std::placeholders::_1)))
+        if (m_frameSource->Start(std::bind(&ChannelPipeline::OnFrame, this, std::placeholders::_1), std::ref(m_channelStats)))
         {
             return true;
         }

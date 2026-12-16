@@ -1,4 +1,4 @@
-#include <chrono>
+﻿#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -14,6 +14,7 @@
 #include <gtest/gtest.h>
 
 #include "vtrace/core/ChannelPipeline.hpp"
+#include "vtrace/core/FrameMemoryPool.hpp"
 #include "vtrace/core/PassThroughProcessor.hpp"
 
 namespace
@@ -37,7 +38,7 @@ public:
     {
     }
 
-    bool Start(FrameCallback onFrame) override
+    bool Start(FrameCallback onFrame, vtrace::core::ChannelStats&) override
     {
         return m_start(std::move(onFrame));
     }

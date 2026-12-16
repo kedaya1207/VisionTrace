@@ -3,7 +3,6 @@
 #include <thread>
 #include <mutex>
 #include <condition_variable>
-#include "vtrace/core/FrameMemoryPool.hpp"
 #include "vtrace/core/IFrameSource.hpp"
 #include "vtrace/core/IFrameProcessor.hpp"
 #include "vtrace/core/SpscRingBuffer.hpp"
@@ -28,7 +27,6 @@ private:
     void ProcessLoop();
 
 private:
-    std::shared_ptr<FrameMemoryPool> m_framePool;
     SpscRingBuffer<VideoFrame> m_ringBuffer;
     DisplaySlot m_displaySlot;
     ChannelStats m_channelStats;
