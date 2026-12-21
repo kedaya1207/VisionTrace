@@ -57,6 +57,12 @@ std::shared_ptr<uint8_t> FrameMemoryPool::AcquireBlock()
     return blockPtr;
 }
 
+std::size_t FrameMemoryPool::AvailableBlocks() const
+{
+    std::lock_guard<std::mutex> lock(m_blockMutex);
+    return m_freeBlockVec.size();
+}
+
 size_t FrameMemoryPool::BlockSize() const noexcept
 {
     return m_blockSize;

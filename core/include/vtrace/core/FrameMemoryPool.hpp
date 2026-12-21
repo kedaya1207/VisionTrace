@@ -34,6 +34,7 @@ public:
     static std::shared_ptr<FrameMemoryPool> Create(size_t blockSize, int blockCount, int alignment = 64);
     std::shared_ptr<uint8_t> AcquireBlock();
     size_t BlockSize() const noexcept;
+    std::size_t AvailableBlocks() const;
 
 
 private:
@@ -46,7 +47,7 @@ private:
     int m_capacity;
     int m_alignment;
     std::vector<AlignedBlock> m_freeBlockVec;
-    std::mutex m_blockMutex;
+    mutable std::mutex m_blockMutex;
     std::atomic_int m_poolExhaustionCount = 0;
 };
 }// namespace core

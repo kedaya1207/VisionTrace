@@ -1,4 +1,4 @@
-#include <atomic>
+﻿#include <atomic>
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -101,6 +101,30 @@ protected:
 
     FrameLayout m_layout{};
 };
+
+TEST_F(DisplaySlotTest, CountsOnlyUnreadReplacementsRegardlessOfFrameIdGaps)
+{
+    DisplaySlot slot;
+    auto pool = FrameMemoryPool::Create(m_layout.totalBytes, 3);
+    ASSERT_TRUE(pool);
+    auto publish = [&](std::size_t id)
+    {
+        auto frame = this->BindPacket(pool->AcquireBlock(), id);
+        ASSERT_TRUE(frame);
+        slot.Publish(std::move(*frame));
+    };
+    publish(1);
+    ASSERT_TRUE(slot.LoadLatest());
+    publish(42);
+    EXPECT_EQ(slot.Overwrites(), 0u);
+    publish(49);
+    ASSERT_TRUE(slot.LoadLatest());
+    ASSERT_TRUE(slot.LoadLatest());
+    publish(50);
+    slot.Clear();
+    publish(80);
+    EXPECT_EQ(slot.Overwrites(), 1u);
+}
 
 TEST_F(DisplaySlotTest, ReusesOnePoolBlockAcrossOneHundredClears)
 {

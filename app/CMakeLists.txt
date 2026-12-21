@@ -13,6 +13,11 @@ add_executable(vision_trace
     ${VTRACE_APP_SOURCES}
 )
 
+target_include_directories(vision_trace
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+
 target_link_libraries(vision_trace
     PRIVATE
         vtrace_render

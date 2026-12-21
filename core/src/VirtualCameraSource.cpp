@@ -1,6 +1,7 @@
 ﻿#include "vtrace/core/VirtualCameraSource.hpp"
 #include "vtrace/core/Clock.hpp"
 #include <cstdio>
+#include <tracy/Tracy.hpp>
 #include <exception>
 #include <spdlog/spdlog.h>
 
@@ -99,19 +100,23 @@ try
             break;
         }
         m_frameId += 1 + result->skippedPeriods;
-        stats.RecordCaptureAttempt();
+        stats.RecordCaptureAttempt(result->skippedPeriods);
         std::shared_ptr<uint8_t> blockPtr = m_memoryPool->AcquireBlock();
         if (blockPtr == nullptr)
         {
             stats.RecordPoolDrop();// 记录池耗尽
             continue;
         }
-        this->FillPixels(blockPtr.get());
+        {
+            ZoneScopedN("Capture.FillPixels");
+            this->FillPixels(blockPtr.get());
+        }
         auto videoFrame = VideoFrame::BindBuffer(std::move(blockPtr), m_memoryPool->BlockSize(), m_frameLayout, m_frameId, Clock::NowNs());
         if (videoFrame == std::nullopt)
         {
             continue;
         }
+        stats.RecordCaptured();
         this->m_onFrame(std::move(*videoFrame));
     }
 }

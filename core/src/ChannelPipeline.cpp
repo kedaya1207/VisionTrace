@@ -1,7 +1,8 @@
-#include "vtrace/core/ChannelPipeline.hpp"
+﻿#include "vtrace/core/ChannelPipeline.hpp"
 #include "vtrace/core/PassThroughProcessor.hpp"
 #include "vtrace/core/Clock.hpp"
 #include <stdexcept>
+#include <tracy/Tracy.hpp>
 
 vtrace::core::ChannelPipeline::ChannelPipeline(std::unique_ptr<IFrameSource> source, std::unique_ptr<IFrameProcessor> processor, size_t queueCapacity) 
     : m_ringBuffer(SpscRingBuffer<VideoFrame>(queueCapacity))
@@ -73,7 +74,9 @@ std::shared_ptr<const vtrace::core::RenderPacket> vtrace::core::ChannelPipeline:
 
 vtrace::core::ChannelStatsSnapshot vtrace::core::ChannelPipeline::GetStatsSnapshot() const
 {
-    return m_channelStats.GetSnapshot();
+    auto stats = m_channelStats.GetSnapshot();
+    stats.previewOverwrites = m_displaySlot.Overwrites();
+    return stats;
 }
 
 void vtrace::core::ChannelPipeline::OnFrame(VideoFrame&& videoFrame) 
@@ -106,6 +109,7 @@ void vtrace::core::ChannelPipeline::ProcessLoop()
         }
         while (auto videoFrame = m_ringBuffer.TryPop())
         {
+            ZoneScopedN("Pipeline.ProcessAndPublish");
             const auto startNs = Clock::NowNs();
             auto renderPacket = m_frameProcessor->Process(std::move(*videoFrame));
             const auto elapsedNs = Clock::NowNs() - startNs;

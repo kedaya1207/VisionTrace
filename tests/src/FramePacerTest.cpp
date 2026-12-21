@@ -1,5 +1,6 @@
 ﻿#include <chrono>
 #include <future>
+#include <thread>
 #include <stdexcept>
 
 #include <gtest/gtest.h>
@@ -48,6 +49,10 @@ TEST(FramePacerTest, ReleasesTimerAndEventAfterOneHundredCycles)
 {
     // Warm up the Win32 and sanitizer paths before sampling the process.
     FramePacer(60).Interrupt();
+#ifdef TRACY_ENABLE
+    // Tracy starts background workers and opens process handles asynchronously.
+    std::this_thread::sleep_for(250ms);
+#endif
     DWORD before = 0;
     DWORD after = 0;
     ASSERT_NE(::GetProcessHandleCount(::GetCurrentProcess(), &before), FALSE);
